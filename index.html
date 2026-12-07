@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Emperor Sakar — Full-stack developer</title>
-<meta name="description" content="Full-stack developer building MERN and Next.js apps for small businesses.">
+<meta name="description" content="Full-stack developer building Next.js apps with TypeScript and PostgreSQL. Open to remote work.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -157,17 +157,12 @@ h2{
   background:var(--glass);border:1px solid var(--glass-line);
   border-radius:24px;padding:36px;backdrop-filter:blur(18px) saturate(150%);
 }
-.stack-split{display:grid;grid-template-columns:1fr 1fr;gap:44px;}
-@media(max-width:700px){.stack-split{grid-template-columns:1fr;gap:34px;} .panel{padding:26px;border-radius:20px;}}
-.stack-split h3{font-family:var(--display);font-weight:600;font-size:1.15rem;margin-bottom:6px;}
-.stack-split p{color:var(--ink-dim);font-size:14.5px;margin-bottom:18px;}
-.chips{display:flex;flex-wrap:wrap;gap:9px;}
+@media(max-width:700px){.panel{padding:26px;border-radius:20px;}}
+.chips{display:flex;flex-wrap:wrap;gap:10px;}
 .chip{
-  font-size:14px;padding:8px 15px;border-radius:999px;
-  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);
+  font-size:15px;padding:9px 17px;border-radius:999px;
+  border:1px solid rgba(236,72,153,.55);background:rgba(236,72,153,.13);color:#FFD5EB;
 }
-.chip.hot{border-color:rgba(236,72,153,.55);background:rgba(236,72,153,.13);color:#FFD5EB;}
-.chip.cool{border-color:rgba(34,211,238,.45);background:rgba(34,211,238,.1);color:#C4F5FF;}
 
 /* ---------- projects ---------- */
 .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
@@ -180,7 +175,7 @@ h2{
   overflow:hidden;
 }
 .card::before{
-  content:'';position:absolute;inset:0;opacity:0;transition:opacity .4s;
+  content:'';position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none;
   background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(139,92,246,.22),transparent 65%);
 }
 .card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.26);}
@@ -191,6 +186,9 @@ h2{
 .card p{color:var(--ink-dim);font-size:14.5px;position:relative;margin-bottom:16px;}
 .tags{display:flex;gap:7px;flex-wrap:wrap;position:relative;}
 .tag{font-size:12px;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--ink-dim);}
+.links{display:flex;gap:20px;margin-top:20px;position:relative;font-size:14px;font-weight:500;}
+.links a{color:var(--cyan);transition:color .2s;}
+.links a:hover{color:var(--ink);}
 
 /* ---------- github ---------- */
 .gh-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
@@ -233,7 +231,6 @@ footer{
   <div class="navlinks">
     <a href="#stack">Stack</a>
     <a href="#work">Work</a>
-    <a href="#github">GitHub</a>
     <a href="#contact">Contact</a>
   </div>
 </nav>
@@ -241,14 +238,14 @@ footer{
 <div id="viewport"><div id="content">
 
 <header class="hero wrap" id="top">
-  <div class="hello"><span class="dot"></span>Available for freelance work</div>
+  <div class="hello"><span class="dot"></span>Open to remote work</div>
   <h1>
     <span class="word"><i>Emperor</i></span><br>
     <span class="word"><i class="gradtext">Sakar</i></span>
   </h1>
   <p class="lede">
-    Full-stack developer working in <b>Node.js and MongoDB</b>, building MERN and Next.js apps.
-    Right now I'm getting small businesses in Nepal online through the web agency I run with a friend.
+    Full-stack developer building with <b>Next.js, React, TypeScript, Tailwind CSS, Prisma and PostgreSQL</b>, with <b>Node.js, Express and MongoDB</b> on the backend, and Clerk for auth.
+    My latest app, Europa, is live with real users. I also run a small web agency with a friend, getting businesses in Nepal online.
   </p>
   <div class="cta-row">
     <a class="btn solid magnetic" href="#work">See my work</a>
@@ -259,30 +256,20 @@ footer{
 
 <section id="stack" class="wrap">
   <p class="eyebrow rv">What I build with</p>
-  <h2 class="rv d1">The stack behind the work</h2>
+  <h2 class="rv d1">Tech stack</h2>
   <div class="panel rv d2">
-    <div class="stack-split">
-      <div>
-        <h3>Day to day</h3>
-        <p>The tools I reach for first and know end to end.</p>
-        <div class="chips">
-          <span class="chip hot">Node.js</span>
-          <span class="chip hot">Express</span>
-          <span class="chip hot">MongoDB</span>
-          <span class="chip hot">JavaScript</span>
-          <span class="chip hot">HTML &amp; CSS</span>
-        </div>
-      </div>
-      <div>
-        <h3>Also comfortable in</h3>
-        <p>Tools I build with and keep going deeper on.</p>
-        <div class="chips">
-          <span class="chip cool">React</span>
-          <span class="chip cool">Next.js</span>
-          <span class="chip cool">TypeScript</span>
-          <span class="chip cool">SQL</span>
-        </div>
-      </div>
+    <div class="chips">
+      <span class="chip">Next.js</span>
+      <span class="chip">React</span>
+      <span class="chip">TypeScript</span>
+      <span class="chip">Tailwind CSS</span>
+      <span class="chip">PostgreSQL</span>
+      <span class="chip">Prisma</span>
+      <span class="chip">Node.js</span>
+      <span class="chip">Express</span>
+      <span class="chip">MongoDB</span>
+      <span class="chip">JavaScript</span>
+      <span class="chip">HTML &amp; CSS</span>
     </div>
   </div>
 </section>
@@ -292,62 +279,71 @@ footer{
   <h2 class="rv d1">Things I've shipped</h2>
   <div class="proj-grid">
 
-    <a class="card wide rv" href="https://github.com/theemperorpratik-png/Save-Extension--Lead-Tracker" target="_blank" rel="noopener">
+    <article class="card wide rv">
+      <h3>Europa</h3>
+      <p>A full stack social media app. Sign in with Clerk, post text and images, like and comment, and visit profile pages. It's live and real people are already posting on it.</p>
+      <div class="tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Prisma</span><span class="tag">PostgreSQL</span><span class="tag">Clerk</span></div>
+      <div class="links">
+        <a href="https://europa-0067.vercel.app/" target="_blank" rel="noopener">Live site ↗</a>
+        <a href="https://github.com/theemperorpratik-png/europa" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="card rv">
+      <h3>Endless Runner</h3>
+      <p>A browser game with user accounts, bcrypt-hashed passwords, sessions, saved high scores and a leaderboard.</p>
+      <div class="tags"><span class="tag">Node.js</span><span class="tag">Express</span><span class="tag">MongoDB</span><span class="tag">Canvas</span></div>
+      <div class="links">
+        <a href="https://endless-runner-z6dx.onrender.com/game" target="_blank" rel="noopener">Play it ↗</a>
+        <a href="https://github.com/theemperorpratik-png/Endless-Runner" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="card rv d1">
+      <h3>React Movie App</h3>
+      <p>A movie browser that pulls from an open API and shows it in a clean React interface.</p>
+      <div class="tags"><span class="tag">React</span><span class="tag">Vite</span><span class="tag">REST API</span></div>
+      <div class="links">
+        <a href="https://reactmovieapp-kappa.vercel.app" target="_blank" rel="noopener">Live site ↗</a>
+        <a href="https://github.com/theemperorpratik-png/reactmovieapp" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
+
+    <article class="card rv">
       <h3>Lead Tracker</h3>
       <p>A lightweight Chrome extension that saves any site you're on as a lead in one click, so a research session ends with a clean list instead of forty open tabs.</p>
       <div class="tags"><span class="tag">JavaScript</span><span class="tag">Chrome APIs</span><span class="tag">Local storage</span></div>
-    </a>
+      <div class="links">
+        <a href="https://github.com/theemperorpratik-png/Save-Extension--Lead-Tracker" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
 
-    <a class="card rv" href="https://github.com/theemperorpratik-png/Password_Generator" target="_blank" rel="noopener">
-      <h3>Password Generator</h3>
-      <p>Generates strong random passwords with a length slider, symbol and number toggles, and copy on click.</p>
-      <div class="tags"><span class="tag">JavaScript</span><span class="tag">DOM</span></div>
-    </a>
-
-    <a class="card rv d1" href="https://github.com/theemperorpratik-png/Blackjack-Game" target="_blank" rel="noopener">
+    <article class="card rv d1">
       <h3>Blackjack</h3>
-      <p>A playable browser Blackjack table — full game loop, dealer logic, and card state in vanilla JS.</p>
+      <p>A playable browser Blackjack table with a full game loop, dealer logic and card state in vanilla JS.</p>
       <div class="tags"><span class="tag">JavaScript</span><span class="tag">Game logic</span></div>
-    </a>
+      <div class="links">
+        <a href="https://theemperorpratik-png.github.io/Blackjack-Game/" target="_blank" rel="noopener">Play it ↗</a>
+        <a href="https://github.com/theemperorpratik-png/Blackjack-Game" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
 
-    <a class="card rv" href="https://github.com/theemperorpratik-png/Endless-Runner" target="_blank" rel="noopener">
-      <h3>Endless Runner</h3>
-      <p>An arcade runner with collision detection and a difficulty curve that tightens the longer you survive.</p>
-      <div class="tags"><span class="tag">JavaScript</span><span class="tag">Animation</span></div>
-    </a>
-
-    <a class="card rv d1" href="https://github.com/theemperorpratik-png/INVARA" target="_blank" rel="noopener">
-      <h3>INVARA</h3>
-      <p>An experimental electro-art site — a playground for pushing CSS further than a layout normally needs.</p>
-      <div class="tags"><span class="tag">CSS</span><span class="tag">Experimental</span></div>
-    </a>
-
-    <a class="card wide rv" href="https://github.com/theemperorpratik-png/Esp32-Robot-Car" target="_blank" rel="noopener">
+    <article class="card wide rv">
       <h3>ESP32 Robot Car</h3>
-      <p>Firmware for a Wi-Fi controlled robot car — the hardware detour that taught me how much of software is just talking to something that talks back.</p>
+      <p>Firmware for a Wi-Fi controlled robot car. The hardware detour that taught me how much of software is just talking to something that talks back.</p>
       <div class="tags"><span class="tag">C++</span><span class="tag">ESP32</span><span class="tag">Embedded</span></div>
-    </a>
+      <div class="links">
+        <a href="https://github.com/theemperorpratik-png/Esp32-Robot-Car" target="_blank" rel="noopener">Code ↗</a>
+      </div>
+    </article>
 
   </div>
 </section>
 
-<!-- <section id="github" class="wrap">
-  <p class="eyebrow rv">Live from GitHub</p>
-  <h2 class="rv d1">What I've been committing</h2>
-  <div class="panel rv d2">
-    <div class="gh-grid">
-      <img loading="lazy" alt="GitHub stats for theemperorpratik-png"
-        src="https://github-readme-stats.vercel.app/api?username=theemperorpratik-png&show_icons=true&hide_border=true&bg_color=00000000&title_color=EC4899&icon_color=22D3EE&text_color=A99FC4">
-      <img loading="lazy" alt="Most used languages"
-        src="https://github-readme-stats.vercel.app/api/top-langs/?username=theemperorpratik-png&layout=compact&hide_border=true&bg_color=00000000&title_color=EC4899&text_color=A99FC4">
-    </div>
-  </div>
-</section> -->
-
 <section id="contact" class="wrap contact">
   <p class="eyebrow rv">Contact</p>
   <h2 class="rv d1">Got something<br>you want built?</h2>
-  <p class="rv d2">Websites, web apps, or a hand on an existing codebase — send me the details and I'll tell you honestly whether I'm the right fit.</p>
+  <p class="rv d2">Websites, web apps, or a hand on an existing codebase. Send me the details and I'll tell you honestly whether I'm the right fit.</p>
   <div class="cta-row rv d3">
     <a class="btn solid magnetic" href="mailto:theemperorpratik@gmail.com">Email me</a>
     <a class="btn magnetic" href="https://github.com/theemperorpratik-png" target="_blank" rel="noopener">GitHub</a>
@@ -368,7 +364,6 @@ footer{
   const touch  = window.matchMedia('(hover: none), (pointer: coarse)').matches;
   const lerp = (a,b,t)=>a+(b-a)*t;
 
-  /* ---- smooth scroll (desktop only) ---- */
   const viewport = document.getElementById('viewport');
   const content  = document.getElementById('content');
   let smooth = !reduce && !touch;
@@ -380,7 +375,6 @@ footer{
   if(!smooth){ document.body.classList.add('no-smooth'); }
   else { setHeight(); window.addEventListener('resize', setHeight); new ResizeObserver(setHeight).observe(content); }
 
-  /* ---- parallax blobs ---- */
   const blobs = [...document.querySelectorAll('.blob')];
   let mx = 0, my = 0, cmx = 0, cmy = 0;
 
@@ -402,7 +396,6 @@ footer{
   }
   if(!reduce) requestAnimationFrame(frame);
 
-  /* ---- anchor links through the rig ---- */
   document.querySelectorAll('a[href^="#"]').forEach(a=>{
     a.addEventListener('click', e=>{
       const el = document.querySelector(a.getAttribute('href'));
@@ -413,7 +406,7 @@ footer{
     });
   });
 
-  /* ---- custom cursor + magnetic buttons ---- */
+
   if(!touch && !reduce){
     const dot = document.querySelector('.cursor');
     const ring = document.querySelector('.cursor-ring');
@@ -452,7 +445,7 @@ footer{
       el.addEventListener('mouseenter', ()=>{ el.style.transition=''; });
     });
 
-    /* spotlight follow inside project cards */
+
     document.querySelectorAll('.card').forEach(card=>{
       card.addEventListener('mousemove', e=>{
         const r = card.getBoundingClientRect();
@@ -462,7 +455,6 @@ footer{
     });
   }
 
-  /* ---- scroll reveal ---- */
   const io = new IntersectionObserver(entries=>{
     entries.forEach(en=>{
       if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
